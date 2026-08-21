@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>For You ♡</title>
+
+
+<style>
+
+/* =========================
+   FONT
+========================= */
+
+@import url(
+'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap'
+);
+
+
+/* =========================
+   RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   BODY
+========================= */
+
+body {
+
+    width: 100%;
+    height: 100vh;
+
+    overflow: hidden;
+
+    background:
+
+    radial-gradient(
+        circle at 20% 20%,
+        #54243f,
+        transparent 35%
+    ),
+
+    radial-gradient(
+        circle at 80% 80%,
+        #302044,
+        transparent 40%
+    ),
+
+    linear-gradient(
+        135deg,
+        #0b0610,
+        #21101f,
+        #09050d
+    );
+
+    color: white;
+
+    font-family:
+        'Poppins',
+        sans-serif;
+}
+
+
+/* =========================
+   STARS
+========================= */
+
+#stars {
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+
+.star {
+
+    position: absolute;
+
+    width: 2px;
+    height: 2px;
+
+    background: white;
+
+    border-radius: 50%;
+
+    opacity: .5;
+
+    animation:
+        twinkle 3s infinite alternate;
+}
+
+
+@keyframes twinkle {
+
+    from {
+        opacity: .15;
+        transform: scale(.6);
+    }
+
+    to {
+        opacity: .9;
+        transform: scale(1.3);
+    }
+
+}
+
+
+/* =========================
+   HOME
+========================= */
+
+.home {
+
+    position: relative;
+
+    z-index: 5;
+
+    width: 100%;
+    height: 100vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    transition:
+        opacity .8s ease,
+        transform .8s ease;
+}
+
+
+.home.hide {
+
+    opacity: 0;
+
+    transform:
+        scale(.95);
+
+    pointer-events: none;
+}
+
+
+/* =========================
+   TITLE
+========================= */
+
+.title {
+
+    text-align: center;
+
+    margin-bottom: 45px;
+}
+
+
+.title h1 {
+
+    font-family:
+        'Great Vibes',
+        cursive;
+
+    font-size: 48px;
+
+    font-weight: 400;
+
+    letter-spacing: 1px;
+
+    text-shadow:
+        0 0 15px
+        rgba(255,120,180,.55);
+}
+
+
+.title p {
+
+    margin-top: 10px;
+
+    font-family:
+        'Poppins',
+        sans-serif;
+
+    font-size: 11px;
+
+    font-weight: 300;
+
+    letter-spacing: 3px;
+
+    text-transform: uppercase;
+
+    opacity: .5;
+}
+
+
+/* =========================
+   ENVELOPE
+========================= */
+
+.envelope-container {
+
+    position: relative;
+
+    width: 300px;
+
+    height: 210px;
+
+    cursor: pointer;
+
+    perspective: 1000px;
+
+    transition:
+        transform .4s ease;
+}
+
+
+.envelope-container:hover {
+
+    transform:
+        translateY(-6px);
+}
+
+
+.envelope {
+
+    position: absolute;
+
+    width: 100%;
+    height: 170px;
+
+    bottom: 0;
+
+    filter:
+        drop-shadow(
+            0 20px 30px
+            rgba(0,0,0,.5)
+        );
+}
+
+
+/* =========================
+   ENVELOPE BODY
+========================= */
+
+.envelope-body {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            #e85d96,
+            #902653
+        );
+
+    border-radius:
+        8px 8px 14px 14px;
+
+    overflow: hidden;
+}
+
+
+.envelope-body::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: 0;
+
+    border-left:
+        150px solid transparent;
+
+    border-bottom:
+        170px solid
+        rgba(255,255,255,.08);
+}
+
+
+.envelope-body::after {
+
+    content: "";
+
+    position: absolute;
+
+    right: 0;
+    bottom: 0;
+
+    border-right:
+        150px solid transparent;
+
+    border-bottom:
+        170px solid
+        rgba(0,0,0,.12);
+}
+
+
+/* =========================
+   LETTER PREVIEW
+========================= */
+
+.letter-preview {
+
+    position: absolute;
+
+    width: 250px;
+    height: 155px;
+
+    left: 25px;
+    bottom: 5px;
+
+    background:
+        #fff9f4;
+
+    border-radius: 5px;
+
+    z-index: 2;
+
+    transition:
+
+        transform 1.1s
+        cubic-bezier(.2,.8,.2,1);
+}
+
+
+.letter-preview::after {
+
+    content:
+        "For You ♡";
+
+    position: absolute;
+
+    width: 100%;
+
+    top: 38px;
+
+    text-align: center;
+
+    color:
+        #b52f67;
+
+    font-family:
+        'Great Vibes',
+        cursive;
+
+    font-size: 30px;
+}
+
+
+/* =========================
+   FLAP
+========================= */
+
+.flap {
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 0;
+    height: 0;
+
+    border-left:
+        150px solid transparent;
+
+    border-right:
+        150px solid transparent;
+
+    border-top:
+        110px solid #ff79aa;
+
+    transform-origin:
+        top center;
+
+    transition:
+
+        transform 1s
+        cubic-bezier(.2,.8,.2,1);
+
+    z-index: 5;
+}
+
+
+/* =========================
+   SEAL
+========================= */
+
+.seal {
+
+    position: absolute;
+
+    left: 50%;
+    top: 85px;
+
+    transform:
+        translateX(-50%);
+
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background:
+        #8c2050;
+
+    font-size: 24px;
+
+    z-index: 10;
+
+    box-shadow:
+        0 0 20px
+        rgba(255,100,170,.5);
+
+    transition:
+        .5s;
+}
+
+
+/* =========================
+   OPEN
+========================= */
+
+.envelope-container.open
+.flap {
+
+    transform:
+        rotateX(180deg);
+
+    z-index: 1;
+}
+
+
+.envelope-container.open
+.letter-preview {
+
+    transform:
+        translateY(-105px);
+}
+
+
+.envelope-container.open
+.seal {
+
+    opacity: 0;
+
+    transform:
+        translateX(-50%)
+        scale(.5);
+}
+
+
+/* =========================
+   HINT
+========================= */
+
+.hint {
+
+    margin-top: 35px;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    opacity: .5;
+
+    animation:
+        pulse 2.5s infinite;
+}
+
+
+@keyframes pulse {
+
+    50% {
+        opacity: .2;
+    }
+
+}
+
+
+/* =========================
+   MUSIC BUTTON
+========================= */
+
+.music-button {
+
+    position: fixed;
+
+    top: 20px;
+    right: 20px;
+
+    width: 45px;
+    height: 45px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.2);
+
+    border-radius: 50%;
+
+    background:
+        rgba(255,255,255,.1);
+
+    color: white;
+
+    font-size: 18px;
+
+    cursor: pointer;
+
+    z-index: 1000;
+
+    backdrop-filter:
+        blur(10px);
+
+    transition:
+        transform .2s;
+}
+
+
+.music-button:hover {
+
+    transform:
+        scale(1.08);
+}
+
+
+/* =========================
+   LETTER SCREEN
+========================= */
+
+.letter-screen {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 50;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background:
+        rgba(7,3,9,.8);
+
+    backdrop-filter:
+        blur(12px);
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transition:
+
+        opacity .8s ease,
+        visibility .8s ease;
+}
+
+
+.letter-screen.show {
+
+    opacity: 1;
+
+    visibility: visible;
+}
+
+
+/* =========================
+   PAPER
+========================= */
+
+.paper {
+
+    width:
+        min(600px, 100%);
+
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    padding:
+        40px 35px;
+
+    border-radius: 16px;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #fffaf7,
+            #fff0e8
+        );
+
+    color:
+        #39222d;
+
+    box-shadow:
+        0 30px 80px
+        rgba(0,0,0,.6);
+
+    transform:
+        translateY(50px)
+        scale(.94);
+
+    opacity: 0;
+
+    transition:
+
+        .9s
+        cubic-bezier(.2,.8,.2,1);
+}
+
+
+.letter-screen.show
+.paper {
+
+    transform:
+        translateY(0)
+        scale(1);
+
+    opacity: 1;
+}
+
+
+/* =========================
+   LETTER TITLE
+========================= */
+
+.paper h2 {
+
+    text-align: center;
+
+    font-family:
+        'Great Vibes',
+        cursive;
+
+    font-size: 48px;
+
+    font-weight: 400;
+
+    color:
+        #b52f67;
+
+    margin-bottom: 28px;
+}
+
+
+/* =========================
+   LETTER CONTENT
+========================= */
+
+.paper p {
+
+    font-family:
+        'Cormorant Garamond',
+        serif;
+
+    font-size: 21px;
+
+    line-height: 1.7;
+
+    font-weight: 500;
+
+    margin-bottom: 18px;
+}
+
+
+/* =========================
+   CLOSING
+========================= */
+
+.closing {
+
+    margin-top: 30px;
+
+    padding-top: 25px;
+
+    border-top:
+        1px solid
+        #e5c4d0;
+
+    text-align: center;
+
+    font-family:
+        'Cormorant Garamond',
+        serif;
+
+    font-size: 23px;
+
+    font-style: italic;
+
+    color:
+        #b52f67;
+}
+
+
+/* =========================
+   SIGNATURE
+========================= */
+
+.signature {
+
+    margin-top: 25px;
+
+    text-align: right;
+
+    font-family:
+        'Great Vibes',
+        cursive;
+
+    font-size: 29px;
+
+    color:
+        #7f244c;
+}
+
+
+/* =========================
+   CLOSE BUTTON
+========================= */
+
+.close {
+
+    display: block;
+
+    margin:
+        30px auto 0;
+
+    padding:
+        10px 25px;
+
+    border: none;
+
+    border-radius: 30px;
+
+    background:
+        #b52f67;
+
+    color: white;
+
+    cursor: pointer;
+
+    font-family:
+        'Poppins',
+        sans-serif;
+
+    font-size: 11px;
+
+    letter-spacing: 1px;
+}
+
+
+/* =========================
+   FLOATING HEART
+========================= */
+
+.floating-heart {
+
+    position: fixed;
+
+    bottom: -30px;
+
+    pointer-events: none;
+
+    z-index: 100;
+
+    animation:
+        floatHeart
+        linear
+        forwards;
+}
+
+
+@keyframes floatHeart {
+
+    0% {
+
+        transform:
+            translateY(0)
+            rotate(0deg);
+
+        opacity: 0;
+    }
+
+    20% {
+        opacity: .8;
+    }
+
+    100% {
+
+        transform:
+            translateY(-110vh)
+            rotate(180deg);
+
+        opacity: 0;
+    }
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    .title h1 {
+        font-size: 39px;
+    }
+
+    .envelope-container {
+        width: 270px;
+    }
+
+    .flap {
+
+        border-left-width:
+            135px;
+
+        border-right-width:
+            135px;
+    }
+
+    .envelope-body::before {
+
+        border-left-width:
+            135px;
+    }
+
+    .envelope-body::after {
+
+        border-right-width:
+            135px;
+    }
+
+    .letter-preview {
+
+        width: 225px;
+
+        left: 22px;
+    }
+
+    .paper {
+
+        padding:
+            30px 22px;
+    }
+
+    .paper h2 {
+
+        font-size: 40px;
+    }
+
+    .paper p {
+
+        font-size: 19px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     MUSIC
+========================= -->
+
+<audio id="music" loop>
+
+    <source
+        src="aseli.mp3.mp3"
+        type="audio/mpeg">
+
+</audio>
+
+
+<!-- MUSIC BUTTON -->
+
+<button
+    class="music-button"
+    id="musicButton">
+
+    🔊
+
+</button>
+
+
+<!-- =========================
+     STARS
+========================= -->
+
+<div id="stars"></div>
+
+
+<!-- =========================
+     HOME
+========================= -->
+
+<div
+    class="home"
+    id="home">
+
+
+    <div class="title">
+
+        <h1>
+            Ada sesuatu untukmu...
+        </h1>
+
+        <p>
+            A little letter from my heart
+        </p>
+
+    </div>
+
+
+    <!-- ENVELOPE -->
+
+    <div
+        class="envelope-container"
+        id="envelope">
+
+
+        <div class="envelope">
+
+
+            <div
+                class="letter-preview">
+            </div>
+
+
+            <div
+                class="envelope-body">
+            </div>
+
+
+            <div
+                class="flap">
+            </div>
+
+
+            <div
+                class="seal">
+
+                ♥️
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <div class="hint">
+
+        Tap the envelope ♡
+
+    </div>
+
+
+</div>
+
+
+<!-- =========================
+     LETTER
+========================= -->
+
+<div
+    class="letter-screen"
+    id="letterScreen">
+
+
+    <div class="paper">
+
+
+        <h2>
+            Dear, Hilya
+        </h2>
+
+
+        <p>
+            Haii Sayanggkuuuu!
+        </p>
+
+
+        <p>
+            Sebelum ta tutup malam ini, saya cuma mau bilang terima kasih sudah melewati hari ini dengan baik. Ku tahu mungkin capek sekali karena banyak kegiatan ta, tapi saya bangga sama dirimu karena tetap berusaha dan menyelesaikan semuanya.
+        </p>
+
+
+        <p>
+            Sekarang istirahatmi dulu, sayang. Janganmi terlalu pikirkan kegiatan yang belum selesai, karena besok masih ada waktu untuk dilanjutkan. Malam ini tenangkanmi dulu hatita dan istirahat yang cukup.
+        </p>
+
+
+        <p>
+            Semoga malam ini tidurmu nyenyak dan besok bangunki dengan hati yang lebih tenang, badan yang lebih segar, dan semangat yang baru. Jangan lupa jaga dirimu baik-baik, karena dirimu sangat berarti buat saya.
+
+
+        <p>
+            Semangatki, sayang. Selesaikan satu per satu kegiatan ta, janganmi terlalu dipikirkan semuanya sekaligus. Saya percaya dirimu bisa melewati semuanya. Dan setelah semua kegiatanmu selesai, jangan lupa kasih dirimu waktu untuk istirahat dan tersenyum lagi.
+        </p>
+
+
+        <p>
+            Selamat malam, sayangku. Terima kasih sudah hadir di hidupku. Apa pun kesibukanmu, saya akan tetap mengerti dan mendukungmu. Semoga semua urusanmu selalu dimudahkan.
+        </p>
+
+
+        <div class="closing">
+
+            Good night, my love. Rest well, okay?
+            Take care of yourself.
+            Saya sayangki selalu. ♡
+
+        </div>
+
+
+        <div class="signature">
+
+            With love,<br>
+
+            -Ariel ♡
+
+        </div>
+
+
+        <button
+            class="close"
+            id="close">
+
+            Kembali
+
+        </button>
+
+
+    </div>
+
+</div>
+
+
+<script>
+
+
+/* =========================
+   ELEMENT
+========================= */
+
+const envelope =
+    document.getElementById(
+        "envelope"
+    );
+
+const home =
+    document.getElementById(
+        "home"
+    );
+
+const letterScreen =
+    document.getElementById(
+        "letterScreen"
+    );
+
+const close =
+    document.getElementById(
+        "close"
+    );
+
+const music =
+    document.getElementById(
+        "music"
+    );
+
+const musicButton =
+    document.getElementById(
+        "musicButton"
+    );
+
+
+/* =========================
+   OPEN ENVELOPE
+========================= */
+
+envelope.addEventListener(
+    "click",
+    function() {
+
+
+        envelope.classList.add(
+            "open"
+        );
+
+
+        /* MUSIK MULAI */
+
+        music.play().catch(
+            function() {}
+        );
+
+
+        /* SURAT MUNCUL */
+
+        setTimeout(
+            function() {
+
+                letterScreen.classList.add(
+                    "show"
+                );
+
+                home.classList.add(
+                    "hide"
+                );
+
+                createHearts(15);
+
+            },
+            1000
+        );
+
+    }
+);
+
+
+/* =========================
+   MUSIC
+========================= */
+
+musicButton.addEventListener(
+    "click",
+    function() {
+
+
+        if (music.paused) {
+
+            music.play();
+
+            musicButton.innerHTML =
+                "🔊";
+
+        }
+
+        else {
+
+            music.pause();
+
+            musicButton.innerHTML =
+                "🔇";
+
+        }
+
+    }
+);
+
+
+/* =========================
+   CLOSE LETTER
+========================= */
+
+close.addEventListener(
+    "click",
+    function() {
+
+
+        letterScreen.classList.remove(
+            "show"
+        );
+
+
+        setTimeout(
+            function() {
+
+                home.classList.remove(
+                    "hide"
+                );
+
+                envelope.classList.remove(
+                    "open"
+                );
+
+            },
+            700
+        );
+
+    }
+);
+
+
+/* =========================
+   CREATE STARS
+========================= */
+
+const stars =
+    document.getElementById(
+        "stars"
+    );
+
+
+for (
+    let i = 0;
+    i < 80;
+    i++
+) {
+
+
+    const star =
+        document.createElement(
+            "div"
+        );
+
+
+    star.className =
+        "star";
+
+
+    star.style.left =
+        Math.random() * 100 + "%";
+
+
+    star.style.top =
+        Math.random() * 100 + "%";
+
+
+    star.style.animationDelay =
+        Math.random() * 3 + "s";
+
+
+    stars.appendChild(
+        star
+    );
+
+}
+
+
+/* =========================
+   FLOATING HEARTS
+========================= */
+
+function createHearts(amount) {
+
+
+    const symbols = [
+        "♡",
+        "♥",
+        "❤",
+        "💗"
+    ];
+
+
+    for (
+        let i = 0;
+        i < amount;
+        i++
+    ) {
+
+
+        setTimeout(
+            function() {
+
+
+                const heart =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                heart.className =
+                    "floating-heart";
+
+
+                heart.innerHTML =
+                    symbols[
+                        Math.floor(
+                            Math.random() *
+                            symbols.length
+                        )
+                    ];
+
+
+                heart.style.left =
+                    Math.random() *
+                    100 +
+                    "vw";
+
+
+                heart.style.fontSize =
+                    12 +
+                    Math.random() *
+                    18 +
+                    "px";
+
+
+                heart.style.animationDuration =
+                    5 +
+                    Math.random() *
+                    4 +
+                    "s";
+
+
+                document.body.appendChild(
+                    heart
+                );
+
+
+                setTimeout(
+                    function() {
+
+                        heart.remove();
+
+                    },
+                    9000
+                );
+
+
+            },
+            i * 200
+        );
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>
